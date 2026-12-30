@@ -1,0 +1,169 @@
+:root {
+  --ink: #14161f;
+  --muted: #5b6070;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(20, 22, 31, 0.08);
+  --accent: #e8743b;
+  --radius: 20px;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 17px/1.5 var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 4rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+  line-height: 1.15;
+}
+
+/* Fixed sky behind everything; its gradient follows the week time. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Clock ---------- */
+.clock {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+.clock-face {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card);
+  font: 600 0.95rem var(--mono);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.clock-day {
+  color: var(--accent);
+}
+
+.clock-days {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.clock-days button {
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.clock-days button:hover,
+.clock-days button:focus-visible {
+  background: rgba(232, 116, 59, 0.12);
+}
+
+/* ---------- Week-at-a-glance ---------- */
+.glance {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.glance h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+
+.glance p {
+  color: #fff;
+}
+
+/* ---------- Activities ---------- */
+/* Tall sections give the clock room to move between activities. */
+.activity {
+  min-height: 130vh;
+  padding: 20vh 0;
+}
+
+.activity-card {
+  padding: 2rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.activity-when {
+  margin: 0 0 0.25rem;
+  font: 600 0.85rem var(--mono);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.activity-illustration,
+.activity-demo {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Phones: clock becomes a bar across the top ---------- */
+@media (max-width: 600px) {
+  .clock {
+    top: 0;
+    right: 0;
+    left: 0;
+  }
+
+  .clock-face {
+    width: 100%;
+    justify-content: center;
+    border-radius: 0;
+  }
+
+  .clock-days {
+    margin: 0;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .activity-card {
+    padding: 1.5rem;
+  }
+}
